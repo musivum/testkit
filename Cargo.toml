@@ -1,0 +1,28 @@
+[workspace]
+members = ["crates/*"]
+resolver = "3"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+# The toolchain of rust-toolchain.toml, the compiler of the repositories
+# that use these crates: no older one is promised.
+rust-version = "1.98.1"
+license = "BSD-2-Clause"
+# Helpers of tests, taken by other repositories as git dependencies of
+# their tests: never published.
+publish = false
+
+[workspace.dependencies]
+proptest = { version = "1.11", default-features = false, features = ["std"] }
+
+[workspace.lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
+
+# A panic outside a test is a bug to remove, not to rely on: code says why
+# a value is there instead of unwrapping it. Tests report failures by
+# panicking, which clippy.toml allows there.
+[workspace.lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
