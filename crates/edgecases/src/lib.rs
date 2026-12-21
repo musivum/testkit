@@ -1,4 +1,4 @@
-//! Strategies for the property tests of the Tessera crates, over
+//! Strategies for property tests of integer and batch code, over
 //! [`proptest`](mod@proptest).
 //!
 //! Integer code breaks at the ends of its type and around zero, and a batch
