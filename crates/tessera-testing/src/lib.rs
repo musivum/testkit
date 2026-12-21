@@ -1,5 +1,5 @@
 //! Strategies for the property tests of the Tessera crates, over
-//! [`proptest`].
+//! [`proptest`](mod@proptest).
 //!
 //! Integer code breaks at the ends of its type and around zero, and a batch
 //! breaks at the borders of its 64-row words and in the rows nobody reads: a
